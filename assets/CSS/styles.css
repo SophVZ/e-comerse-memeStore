@@ -1,0 +1,49 @@
+/*Metodología aplicada: BEM*/
+/*GENERAL: bloques que se repiten en todos los html*/
+.navbar--verde {
+    background-color: rgb(197, 243, 144);
+}
+
+/*anchor*/
+.boton-arriba {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    z-index: 0;
+}
+
+/* texto justificado, clase utilitaria de BEM*/
+.u-texto-justificado {
+    text-align: justify;
+}
+
+/*INTERFAZ PRINCIPAL*/
+.tarjeta__imagen {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background-color: white;
+    display: block;
+    margin: 0;
+}
+
+/*PAGES PRODUCTOS*/
+/*zoom imagen 10%*/
+.producto__imagen {
+    transition: transform 0.3s ease;
+    max-height: 500px;
+    object-fit: contain;
+}
+
+.producto__imagen:hover {
+    transform: scale(1.2);
+    cursor: zoom-in;
+}
+
+/*se agrego un media query para la imagen*/
+@media (min-width: 576px){
+    .tarjeta__imagen{
+        width: 200px;
+        height: 150px;
+    }
+}
