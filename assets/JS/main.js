@@ -1,9 +1,20 @@
 import { btnNavegacion, renderProductos } from "./ui";
 import { agregarCarrito, updateCartCounter, vaciarCarrito, displayCart } from "./carrito";
+import { solicitarProductos, filtroCategoria } from "./models";
 
 //Navegación
 btnNavegacion();
 renderProductos();
+
+//Productos 
+let productosOriginales=[]
+
+solicitarProductos().then(datos=>{
+    productosOriginales=datos
+
+    const iniciales= filtroCategoria(productosOriginales, 'todos');
+    renderProductos(iniciales, document.getElementById('contenedor-productos'))
+})
 
 //Carrito
 updateCartCounter();

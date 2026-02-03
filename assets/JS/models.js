@@ -1,18 +1,20 @@
-//Filtro categoria 
-    $('.nav-filtro-btn').on('click', function(event){
-        event.preventDefault();
-        //categoria del enlace
-        var filtro = $(this).data('filter')
-        //oculta tarjetas
-        $('.producto-item').addClass('d-none');
-        //muestra tarjetas filtradas
-        if (filtro === 'todos') {
-            $('.producto-item').removeClass('d-none')
-        } else {
-            // selecciona elementos con la data.categoria
-            $('.producto-item[data-categoria*="' + filtro + '"]').removeClass('d-none')
-        }
-        //resalta enlace activo
-        $('.nav-filtro-btn').removeClass('active');
-        $(this).addClass('active')
-    })
+//Productos
+let productosOriginales=[];
+
+export const solicitarProductos= async()=>{
+    return fetch('assets/DATA/productos.json')
+        .then(respuesta=>respuesta.json())
+        .catch(error=>{
+            console.error("Error al cargar ek JSON:", error)
+            return[]
+        })
+}
+
+
+//Filtro 
+export const filtroCategoria=(lista, filtro)=>{
+    //categorias
+    let filtrados=(filtro==='todos') ?[...lista] : lista.filter(p=>p.filtroCategoria===filtro);
+    //ordenar a-z
+    return filtrados.sort((a,b)=a.nombre.localeCompare(b.nombre))
+}
