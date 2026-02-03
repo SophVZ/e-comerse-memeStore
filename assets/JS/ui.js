@@ -29,7 +29,7 @@ export const renderProductos= (productos, contenedor)=>{
         const clonar = template.cloneNode(true);
 
         clonar.querySelector('.card-title').textContent=p.nombre;
-        clonar.querySelector('.card-text').textContent=`$${p.precio}`;
+        clonar.querySelector('.card-text').textContent=`$${p.precio} brc.`;
         
         const imagen= clonar.querySelector('.tarjeta__imagen');
         imagen.src=p.imagen;
@@ -41,6 +41,9 @@ export const renderProductos= (productos, contenedor)=>{
         btnCompra.dataset.productId=p.id;
         btnCompra.dataset.productName=p.nombre;
         btnCompra.dataset.productPrice=p.precio;
+
+        const btnDetalle=clonar.querySelector('.btn-detalle')
+        btnDetalle.href=`paginas/detalles.html?id=${p.id}`
 
         fragment.appendChild(clone);
     })
