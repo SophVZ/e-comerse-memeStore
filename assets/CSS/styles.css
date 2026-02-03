@@ -41,9 +41,42 @@
 }
 
 /*se agrego un media query para la imagen*/
+@media (max-width: 575.98px){
+    .contenedor-flex .producto-item{
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    .tarjeta{
+        width: 100%;
+    }
+}
 @media (min-width: 576px){
     .tarjeta__imagen{
         width: 200px;
         height: 150px;
+        object-fit: contain;
+    }
+    .contenedor-columna{
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+        justify-content: center;
+        gap: 1.5rem;
+        width: 100%;
+    }
+    .contenedor-columna .producto-item {
+        min-width: 270px;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+        max-width: 100%;
+    }
+    .tarjeta{
+        width: 250px;
+        min-width: 250px;
+        max-width: 250px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
     }
 }
