@@ -1,56 +1,18 @@
-
-//CARRITO
 // agregar al carrito
-var cart = JSON.parse(localStorage.getItem('shoppingCart')) || {};
+let cart = JSON.parse(localStorage.getItem('shoppingCart')) || {};
 
-function updateCartCounter() {
-    var totalItems = 0;
-    for (var id in cart) {
-        totalItems += cart[id].quantity;
-    }
-    $('#cart-counter').text(totalItems)
+export const updateCartCounter=()=> {
+    const totalItems=Object.values(cart).reduce((acc,prod)=>acc+prod.quantity,0);
+    const counter = document.getElementById('cart-counter');
+    if (counter) counter.textContent=totalItems;
 }
 
-function saveCart() {
+const saveCart=()=> {
     localStorage.setItem('shoppingCart', JSON.stringify(cart));
 }
 
-    //visualizar carrito
-function displayCart() {
-    var container = $('#cart-details-container');
-    var totalAmount = 0;
-
-    //si esta vacio
-    if (Object.keys(cart).length === 0) {
-        container.html('<p class="alert ">El carrito está vacío</p>');
-        $('#cart-summary').hide();
-        return;
-    }
-
-    //si hay productos que mostrar
-    var tableHtml = '<table class="table table-striped"><thead><tr><th>Item</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th></tr></thead><tbody>';
-
-    for (var productId in cart) {
-        var product = cart[productId];
-        var subtotal = product.price * product.quantity;
-        totalAmount += subtotal;
-        tableHtml += '<tr><td>' + product.name + '</td><td>$' + product.price + '</td><td>' + product.quantity + '</td><td>$' + subtotal + '</td></tr>';
-    }
-
-    tableHtml += '</tbody></table>';
-    container.html(tableHtml);
-    $('#cart-summary').show();
-    $('#cart-total').text('Total: $' + totalAmount);
-}
-
-//agregar carrito btn
-$('.add-to-cart-btn').on('click', function(e) {
-    e.preventDefault();
-    
-    var productId = $(this).data('product-id');
-    var productPrice = $(this).data('product-price');
-    var productName = $(this).data('product-name');
-
+//agregar carrito
+export const agregarCarrito=(productId, productName, productPrice)=>{
     if (cart[productId]) {
         cart[productId].quantity++;
     } else {
@@ -62,18 +24,56 @@ $('.add-to-cart-btn').on('click', function(e) {
     }
     saveCart();
     updateCartCounter();
-    alert( '"' + productName + '" añadido al carrito.');
-});
-
-updateCartCounter();
+}
 
 //vaciar carrito
-$('#clear-cart-btn').on('click', function(){
+export const vaciarCarrito=()=>{
     localStorage.removeItem('shoppingCart');
     cart = {};
-    displayCart();
     updateCartCounter();
-});
+    if (document.getElementById('cart-details-container')) displayCart();
+}
+
+    //visualizar carrito
+export const displayCart=()=> {
+    const container = document.getElementById('cart-details-container');
+    if (!container) return;
+
+    //si esta vacio
+    const totalItems=Object.keys(cart).length;
+    const summary=document.getElementById('cart-summary')
+    
+    if (totalItems===0){
+        container.html('<p class="alert ">El carrito está vacío</p>');
+        if (summary) summary.style.display='none';
+    }
+
+    //si hay productos que mostrar
+    let totalAmount=0;
+    let tableHtml=`
+    <table class="table table-striped">
+        <thead>
+            <tr><th>Item</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th></tr>
+        </thead>
+        <tbody>`;
+
+    for (let id in cart){
+        const p=cart[id];
+        const subtotal= p.price+p.quantity;
+        totalAmount+=subtotal;
+        tableHtml+=`<tr><td>${p.name}</td><td>${p.price}</td><td>${p.quantity}</td><td>${p.subtotal}</td></tr>`;
+    }
+
+    tableHtml+='</tbody></table>';
+    container.innerHTML=tableHtml;
+    if(summary)summary.style.display='block';
+    const totalText=document.getElementById('cart-total');
+    if (totalText) totalText.textContent=`Total: $${totalAmount}`
+}
+
+
+
+
 //solo muestra carrito si se esta en pagina carrito
 if ($('#cart-details-container').length) {
     displayCart();
