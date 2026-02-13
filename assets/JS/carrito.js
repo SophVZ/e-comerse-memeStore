@@ -41,7 +41,7 @@ const mostrarCarro=()=> {
     const ids=Object.keys(carro);
 
     if (ids.length===0){
-        container.innerHTML=`<p class="alert alert-info text-center">El carrito está vacío</p>`
+        container.innerHTML=`<p class="alert alert-info text-center">El carrito está vacío.</p>`
         if (resumen) resumen.style.display='none';
         return
     }
@@ -99,7 +99,7 @@ if(btnFinalizar){
         const container=document.getElementById('detalles-carro')
         const resumen=document.getElementById('resumen-carrito')
         if (container){
-            container.innerHTML=`<div class="alert alert-info" role="alert"><strong>¡Buuu, no funcionó!, es solo una web de practica</strong></div>`
+            container.innerHTML=`<div class="alert alert-info" role="alert"><strong>¡Buuu, no funcionó!, es solo una web de practica.</strong></div>`
         }
         if (resumen) resumen.style.display='none'
         const posicion=container.getBoundingClientRect().top+window.pageYOffset-20
