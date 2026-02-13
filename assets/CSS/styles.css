@@ -42,7 +42,7 @@
 
 /*se agrego un media query para la imagen*/
 @media (max-width: 575.98px){
-    .contenedor-flex .producto-item{
+    .contenedor-columna .producto-item{
         flex: 0 0 100%;
         max-width: 100%;
     }

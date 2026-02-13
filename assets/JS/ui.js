@@ -29,7 +29,7 @@ export const renderProductos= (productos, contenedor)=>{
         const clonar = template.cloneNode(true);
 
         clonar.querySelector('.card-title').textContent=p.nombre;
-        clonar.querySelector('.card-text').textContent=`$${p.precio} brc.`;
+        clonar.querySelector('.card-text').textContent=`$ ${p.precio} brc.`;
         
         const imagen= clonar.querySelector('.tarjeta__imagen');
         imagen.src=p.imagen;
@@ -37,7 +37,7 @@ export const renderProductos= (productos, contenedor)=>{
 
         clonar.querySelector('.producto-item').dataset.categoria=p.categoria;
 
-        const btnCompra=clonar.getElementById('btn-comprar');
+        const btnCompra=clonar.querySelector('.btn-comprar');
         btnCompra.dataset.productId=p.id;
         btnCompra.dataset.productName=p.nombre;
         btnCompra.dataset.productPrice=p.precio;
@@ -59,7 +59,7 @@ export const renderDetalle=(p)=>{
 
     const img= document.getElementById('detalle-imagen')
     if (img){
-        img.src=`../${p.imagen}`
+        img.src=`/${p.imagen}`
         img.alt=p.nombre
     }
 
@@ -67,7 +67,7 @@ export const renderDetalle=(p)=>{
     if (descripcion) descripcion.innerHTML=`${p.detalles}`;
 
     const precio=document.getElementById('precio')
-    if (precio) precio.textContent=`$${p.precio} brc.`;
+    if (precio) precio.textContent=`$ ${p.precio} brc.`;
 
     const btnCompra=document.getElementById('btn-comprar')
     if (btnCompra) {

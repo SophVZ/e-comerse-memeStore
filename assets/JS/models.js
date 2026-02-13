@@ -1,6 +1,6 @@
 //Productos
 export const solicitarProductos= async()=>{
-    return fetch('assets/DATA/productos.json')
+    return fetch('/assets/DATA/productos.json')
         .then(respuesta=>respuesta.json())
         .catch(error=>{
             console.error("Error al cargar ek JSON:", error)
