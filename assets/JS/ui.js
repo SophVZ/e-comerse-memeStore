@@ -19,7 +19,7 @@ export const btnNavegacion=()=>{
     }
 }
 
-//Tarjeta
+//Tarjeta productos
 export const renderProductos= (productos, contenedor)=>{
     const template = document.getElementById('template-tarjeta').content
     const fragment = document.createDocumentFragment()
@@ -35,9 +35,9 @@ export const renderProductos= (productos, contenedor)=>{
         imagen.src=p.imagen;
         imagen.alt=p.nombre;
 
-        cloneElement.querySelector('.producto-item').dataset.categoria=p.categoria;
+        clonar.querySelector('.producto-item').dataset.categoria=p.categoria;
 
-        const btnCompra=clonar.querySelector('.add-to-cart-btn');
+        const btnCompra=clonar.getElementById('btn-comprar');
         btnCompra.dataset.productId=p.id;
         btnCompra.dataset.productName=p.nombre;
         btnCompra.dataset.productPrice=p.precio;
@@ -45,7 +45,34 @@ export const renderProductos= (productos, contenedor)=>{
         const btnDetalle=clonar.querySelector('.btn-detalle')
         btnDetalle.href=`paginas/detalles.html?id=${p.id}`
 
-        fragment.appendChild(clone);
+        fragment.appendChild(clonar);
     })
     contenedor.appendChild(fragment)
+}
+
+//tarjeta detalles
+export const renderDetalle=(p)=>{
+    if(!p) return console.log('Producto no encontrado');
+
+    const navNombre=document.getElementById('nombre-producto')
+    if (navNombre) navNombre.textContent=p.nombre;
+
+    const img= document.getElementById('detalle-imagen')
+    if (img){
+        img.src=`../${p.imagen}`
+        img.alt=p.nombre
+    }
+
+    const descripcion=document.getElementById('detalle-descripcion')
+    if (descripcion) descripcion.innerHTML=`${p.detalles}`;
+
+    const precio=document.getElementById('precio')
+    if (precio) precio.textContent=`$${p.precio} brc.`;
+
+    const btnCompra=document.getElementById('btn-comprar')
+    if (btnCompra) {
+        btnCompra.dataset.productId=p.id
+        btnCompra.dataset.productName=p.nombre
+        btnCompra.dataset.productPrice=p.precio
+    }
 }

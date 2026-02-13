@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meme Store</title>
-    <link rel="icon" href="../../interfaz_principal/assets/IMG/doge.jpeg">
+    <link rel="icon" href="../assets/IMG/doge.jpeg">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-    <link rel="stylesheet" href="../../interfaz_principal/assets/CSS/styles.css">
+    <link rel="stylesheet" href="../assets/CSS/styles.css">
 </head>
 
 <body class="d-flex flex-column h-100">
@@ -14,10 +14,10 @@
 <!--barra de navegación y links para navegar por la página-->
     <nav class="navbar navbar--verde">
         <div class="container-fluid">
-            <a class="navbar-brand " href="../../interfaz_principal/index.html"> Meme Store </a>
-            <p class="text-center fw-bold fs-4 m-auto">Cheems </p>
-            <a class="btn btn-success ms-2" href="../../carrito/carrito.html" role="button">
-                    <img src="../../interfaz_principal/assets/IMG/cart.svg" alt="carrito" width="30" height="24" class="d-inline-block align-text-top">
+            <a class="navbar-brand " href="../index.html"> Meme Store </a>
+            <p class="text-center fw-bold fs-4 m-auto" id="nombre-producto"></p>
+            <a class="btn btn-success ms-2" href="../paginas/carrito.html" role="button">
+                    <img src="../assets/IMG/cart.svg" alt="carrito" width="30" height="24" class="d-inline-block align-text-top">
                     Carrito <span id="cart-counter">0</span>
             </a>
         </div>
@@ -25,31 +25,26 @@
 </header>
 
 <main class="flex-grow-1 border-bottom">
-    <div class="container py-md-5 producto">
+    <div class="container py-md-5 producto" id="contenedor-producto">
         <div class="row p-3 border rounded shadow mx-1 py-md-3">
             <div class="col-md-6 h-100 align-self-center">
-                <img src="../../interfaz_principal/assets/IMG/dogos/dogos_chems.jpeg" alt="dogos_chems" class="producto__imagen mb-3 mb-md-0 w-100 d-block mx-auto py-2">
+                <img src="" alt="" class="producto__imagen mb-3 mb-md-0 w-100 d-block mx-auto py-2" id="detalle-imagen">
             </div>
             <div class="col-md-6 h-100">
                 <div class="p-2 d-flex flex-column h-100">
                     <div class="flex-grow-1">
                         <p class="h5 mb-2 fw-bold">Descripción:</p>
-                        <p class="u-texto-justificado">Cheems (en chino: 奇姆斯) es un meme de internet originado a partir de la fotografía de un perro de raza shiba inu chino llamado Balltze.
-                            El nombre del meme deriva de la palabra 'cheemsburger', la cual es una grafía incorrecta de la palabra en inglés 'cheeseburger', que quiere decir en español 'hamburguesa con queso'
-                            <sup><a href="https://es.wikipedia.org/wiki/Cheems" target="_blank" rel="noopener noreferrer" data-bs-toggle="tooltip" data-bs-placement="top" title="Wikipedia: Cheems">[1]</a></sup>.
-                        </p>
+                        <p class="u-texto-justificado" id="detalle-descripcion"></p>
                     </div>
                     <div>
-                        <p class="h4 text-mutted mb-2">$500 brc</p>
-                        <a href="#" class="btn btn-success w-100 mb-1 add-to-cart-btn" data-product-id="prod-dogos-chems" data-product-price="500" data-product-name="Cheems">Comprar</a>
-                        <a href="#" id="backButton" class="btn btn-outline-success w-100">Volver</a>
+                        <p class="h4 text-mutted mb-2" id="precio"></p>
+                        <button class="btn btn-success w-100 mb-1"id="btn-comprar">Comprar</button>
+                        <a href="" id="backButton" class="btn btn-outline-success w-100">Volver</a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
-
 </main>
 
 <footer>
@@ -108,7 +103,7 @@
 <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js" integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous"></script>
-<script src="../../interfaz_principal/assets/JS/main.js"></script>
+<script src="../assets/JS/detalles.js" type="module"></script>
 
 </body>
 </html>

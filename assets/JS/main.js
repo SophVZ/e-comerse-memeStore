@@ -1,10 +1,9 @@
-import { btnNavegacion, renderProductos } from "./ui";
-import { agregarCarrito, updateCartCounter, vaciarCarrito, displayCart } from "./carrito";
-import { solicitarProductos, filtroCategoria } from "./models";
+import { btnNavegacion, renderProductos } from "./ui.js";
+import { agregarCarrito, updateCartCounter, vaciarCarrito, displayCart } from "./carrito.js";
+import { solicitarProductos, filtroCategoria } from "./models.js";
 
 //Navegación
 btnNavegacion();
-renderProductos();
 
 //Productos 
 let productosOriginales=[]
@@ -18,15 +17,12 @@ solicitarProductos().then(datos=>{
 
 //Carrito
 updateCartCounter();
-const contenedor= document.getElementById('contenedor-productos');
-if (contenedor){
-    contenedor.addEventListener('click', (e)=>{
-        const btn=e.target.closets('.add-to-cart-btn');
-        if (btn){
-            e.preventDefault();
-            const{productId, productName, productPrice}=btn.dataset;
-            agregarCarrito(productId, productName, productPrice);
-        }
+const btnCompra= document.getElementById('btn-comprar');
+if (btnCompra){
+    btnCompra.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const{productId, productName, productPrice}=btnCompra.dataset;
+        agregarCarrito(productId, productName, productPrice);
     })
 }
 

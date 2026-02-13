@@ -4,7 +4,7 @@
         "nombre": "Cheems",
         "precio": 500,
         "categoria": "dogos",
-        "imagen": "assets/img/dogos_cheems.jpeg",
+        "imagen": "./assets/IMG/dogos/dogos_chems.jpeg",
         "detalles": "Cheems (en chino: 奇姆斯) es un meme de internet originado a partir de la fotografía de un perro de raza shiba inu chino llamado Balltze. El nombre del meme deriva de la palabra 'cheemsburger', la cual es una grafía incorrecta de la palabra en inglés 'cheeseburger', que quiere decir en español 'hamburguesa con queso' <sup><a href='https://es.wikipedia.org/wiki/Cheems' target='_blank' rel='noopener noreferrer' data-bs-toggle='tooltip' data-bs-placement='top' title='Wikipedia: Cheems'>[1]</a></sup>."
     },
     {
@@ -12,7 +12,7 @@
         "nombre": "The salad cat",
         "precio": 250,
         "categoria": "gatos",
-        "imagen": "assets/img/gato_ensalada.jpeg",
+        "imagen": "./assets/IMG/gatos/gato_ensalada.jpeg",
         "detalles": " <span class='fst-italic'>\"The salad cat\"</span>, o <span class='fst-italic'>\"Mujer gritándole a un gato\"</span> es un meme de internet usado por primera vez en una publicación de la usuaria de Twitter @MISSINGEGIRL el 1 de mayo de 2019. Yuxtapone dos imágenes: a la izquierda, una escena de The Real Housewives of Beverly Hills, y una imagen subida a Tumblr en junio de 2018, que muestra a Smudge, un gato de Ottawa, Ontario, sentado en una mesa detrás de una ensalada con una expresión aparentemente desconcertada.<sup><a href='https://en.wikipedia.org/wiki/Woman_yelling_at_a_cat' target='_blank' rel='noopener noreferrer' data-bs-toggle='tooltip' data-bs-placement='top' title='Wikipedia: Salad cat'>[1]</a></sup>."
     },
     {
@@ -20,7 +20,40 @@
         "nombre": "Bird, birb, borb",
         "precio": 100,
         "categoria": "birbs",
-        "imagen": "assets/IMG/birbs/birb_borb.jpeg",
+        "imagen": "./assets/IMG/birbs/birb_borb.jpeg",
         "detalles": "Es una verdad (casi) universalmente reconocida que las aves existen. Una verdad algo menos universalmente reconocida que una parte de ellas son \"birbs\": una clasificación aviar en línea un tanto ambigua que abarca lo pequeño (por lo general), lo redondo (a menudo) y lo lindo (siempre). Considere entonces el borb . Urban Dictionary proporciona la definición canónica: un pájaro gordo. Esta aparente gordura no es incidental a su atractivo, sino fundamental: mientras que la redondez del clásico birb es solo un componente de su atractivo, el borb es la redondez. <sup><a href='https://www.audubon.org/magazine/whats-difference-between-borb-and-floof#:~:text=This%2C%20then%2C%20is%20Audubon's%20taxonomy,when%20the%20mood%20suits%20them.'' target='_blank' rel='noopener noreferrer' data-bs-toggle='tooltip' data-bs-placement='top' title=\"¿Cuál es la diferencia entre un 'Borb' y un 'Floof'?\">[1]</a></sup>."
+    },
+    {
+        "id": "prod-gatos-enojado",
+        "nombre": "Grumpy cat",
+        "precio": 300,
+        "categoria": "gatos",
+        "imagen": "./assets/IMG/gatos/gato_enojado.jpeg",
+        "detalles": "" 
+        },
+        {
+        "id": "prod-gatos-uhu" ,
+        "nombre": "HUH",
+        "precio": "150",
+        "categoria": "gatos",
+        "imagen": "./assets/IMG/gatos/gato_huh.jpeg",
+        "detalles": ""
+    },
+    {
+        "id": "prod-gatos-tociendo",
+        "nombre": "Gato tociendo",
+        "precio": "150",
+        "categoria": "gatos",
+        "imagen": "./assets/IMG/gatos/gato_tociendo.jpeg",
+        "detalles": ""
+    },
+    {
+        "id": "prod-gatos-uia",
+        "nombre": "U-I-A",
+        "precio": 200,
+        "categoria": "gatos",
+        "imagen": "./assets/IMG/gatos/gato_uia.jpeg",
+        "detalles": ""
     }
 ]
+
