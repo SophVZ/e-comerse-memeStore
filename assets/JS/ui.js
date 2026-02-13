@@ -38,9 +38,11 @@ export const renderProductos= (productos, contenedor)=>{
         clonar.querySelector('.producto-item').dataset.categoria=p.categoria;
 
         const btnCompra=clonar.querySelector('.btn-comprar');
-        btnCompra.dataset.productId=p.id;
-        btnCompra.dataset.productName=p.nombre;
-        btnCompra.dataset.productPrice=p.precio;
+        if (btnCompra){
+            btnCompra.dataset.productId=p.id;
+            btnCompra.dataset.productName=p.nombre;
+            btnCompra.dataset.productPrice=p.precio;
+        }
 
         const btnDetalle=clonar.querySelector('.btn-detalle')
         btnDetalle.href=`paginas/detalles.html?id=${p.id}`

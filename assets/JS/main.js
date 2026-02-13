@@ -1,8 +1,8 @@
+import { agregarCarrito, actualizarContador } from "./carrito.js";
 import { btnNavegacion, renderProductos } from "./ui.js";
-import { agregarCarrito, updateCartCounter } from "./carrito.js";
 import { solicitarProductos, ordenAZ, filtroCategoria } from "./models.js";
 
-//Navegación
+actualizarContador();
 btnNavegacion();
 
 //Productos 
@@ -30,25 +30,17 @@ solicitarProductos().then(datos=>{
 })
 
 //Carrito
-updateCartCounter();
-const btnCompra= document.getElementById('btn-comprar');
-if (btnCompra){
-    btnCompra.addEventListener('click', (e)=>{
-        e.preventDefault();
-        const{productId, productName, productPrice}=btnCompra.dataset;
-        agregarCarrito(productId, productName, productPrice);
+const contenedorProductos=document.getElementById('contenedor-productos')
+if (contenedorProductos){
+    contenedorProductos.addEventListener('click', (e)=>{
+        const btn=e.target.closest('.btn-comprar')
+        if (btn){
+            e.preventDefault()
+            const{productId, productName, productPrice}=btn.dataset;
+            agregarCarrito(productId, productName, productPrice);
+        }
     })
 }
-
-const btnVaciar=document.getElementById('clear-cart-btn');
-if (btnVaciar){
-    btnVaciar.addEventListener('click', vaciarCarrito)
-}
-
-if (document.getElementById('cart-details-container')){
-    displayCart()
-}
-
 
 
 

@@ -12,6 +12,19 @@
     z-index: 0;
 }
 
+/*barra lateral*/
+html {
+    overflow-y: scroll;
+}
+
+body{
+    scrollbar-gutter: stable;
+}
+
+.producto{
+    min-height: 80vh;
+}
+
 /* texto justificado, clase utilitaria de BEM*/
 .u-texto-justificado {
     text-align: justify;
@@ -19,12 +32,10 @@
 
 /*INTERFAZ PRINCIPAL*/
 .tarjeta__imagen {
-    width: 100%;
-    aspect-ratio: 4 / 3;
     object-fit: contain;
     background-color: white;
     display: block;
-    margin: 0;
+    margin: 0 auto;
 }
 
 /*PAGES PRODUCTOS*/
@@ -40,6 +51,17 @@
     cursor: zoom-in;
 }
 
+/*carrito*/
+.ancho-btn {
+    width: 135px;
+    display: inline-flex;
+    gap: 5px;
+}
+
+#contador-carrito{
+
+}
+
 /*se agrego un media query para la imagen*/
 @media (max-width: 575.98px){
     .contenedor-columna .producto-item{
@@ -49,12 +71,17 @@
     .tarjeta{
         width: 100%;
     }
+    .tarjeta__imagen{
+        width: 100%;
+        aspect-ratio: 4 / 3;
+    }
 }
 @media (min-width: 576px){
     .tarjeta__imagen{
-        width: 200px;
+        width: auto;
         height: 150px;
-        object-fit: contain;
+        max-width: 200px;
+        max-height: 150px;
     }
     .contenedor-columna{
         display: grid;

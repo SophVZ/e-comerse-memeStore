@@ -9,31 +9,30 @@
     <link rel="stylesheet" href="/assets/CSS/styles.css">
 </head>
 
-<body class="d-flex flex-column h-100">
+<body class="d-flex flex-column min-vh-100">
 <header>
 <!--barra de navegación y links para navegar por la página-->
     <nav class="navbar justify-content-center gap-3 navbar--verde">
         <div class="container-fluid">
             <a class="navbar-brand " href="/index.html"> Meme Store </a>
             <p class="text-center fw-bold fs-4 m-auto">Carrito de compras</p>
-            <button id="clear-cart-btn" class="btn btn-primary">
-                <span class="d-none d-md-inline" id="btn-vaciar">¡Vaciar carrito!</span>
-                
-                <span id="cart-counter">0</span>
+            <button class="btn btn-primary" id="btn-vaciar">
+                <span class="d-none d-md-inline">¡Vaciar carrito!</span>
+                <span id="contador-carrito">&nbsp;</span>
                 <img src="/assets/IMG/cart.svg" alt="carrito" width="30" height="24" class="d-inline-block align-text-top">
             </button>
         </div>
     </nav>
 </header>
 
-<main class="flex-grow-1 border-bottom">
+<main class="flex-grow-1 border-bottom mx-1">
     <!-- carro-->
     <div class="container-fluid d-flex flex-wrap align-items-center justify-content-center">
         <div class="container my-5 p-3 border rounded shadow text-center">
             <div id="detalles-carro">
                 <p> El carrito está vacío</p>
             </div>
-            <div id="cart-summary" class="mt-4" style="display: none;">
+            <div id="resumen-carrito" class="mt-4" style="display: none;">
                 <h4 id="cart-total">Total $0</h4>
                 <button id="btn-finalizar-compra" class="btn btn-success m-2">Finalizar compra</button>
             </div>

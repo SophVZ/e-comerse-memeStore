@@ -3,50 +3,51 @@ import { btnNavegacion } from "./ui.js";
 btnNavegacion()
 
 // agregar al carrito
-let cart = JSON.parse(localStorage.getItem('shoppingCart')) || {};
+let carro = JSON.parse(localStorage.getItem('carrito')) || {};
 
-const saveCart=()=> {
-    localStorage.setItem('shoppingCart', JSON.stringify(cart));
+const guardarCarro=()=> {
+    localStorage.setItem('carrito', JSON.stringify(carro));
 }
 
-export const updateCartCounter=()=> {
-    const totalItems=Object.values(cart).reduce((acc,prod)=>acc+prod.quantity,0);
-    const counter = document.getElementById('cart-counter');
-    if (counter) counter.textContent=totalItems;
+export const actualizarContador=()=> {
+    const totalItems=Object.values(carro).reduce((acc,prod)=>acc+prod.quantity,0);
+    const contador = document.getElementById('contador-carrito');
+    if (contador) contador.textContent=totalItems>0?totalItems:'0';
 }
 
 //agregar carrito
 export const agregarCarrito=(productId, productName, productPrice)=>{
-    if (cart[productId]) {
-        cart[productId].quantity++;
+    if (carro[productId]) {
+        carro[productId].quantity++;
     } else {
-        cart[productId] = {
+        carro[productId] = {
             name: productName,
-            price: productPrice,
+            price: parseFloat(productPrice),
             quantity: 1
         };
     }
-    saveCart();
-    updateCartCounter();
+    guardarCarro();
+    actualizarContador();
 }
 
 
     //visualizar carrito
-const displayCart=()=> {
-    const container = document.getElementById('cart-details-container');
+const mostrarCarro=()=> {
+    const container = document.getElementById('detalles-carro');
     if (!container) return;
+    const resumen=document.getElementById('resumen-carrito')
 
     //si esta vacio
-    const totalItems=Object.keys(cart).length;
-    const summary=document.getElementById('cart-summary')
-    
-    if (totalItems===0){
-        container.html('<p class="alert ">El carrito está vacío</p>');
-        if (summary) summary.style.display='none';
+    const ids=Object.keys(carro);
+
+    if (ids.length===0){
+        container.innerHTML=`<p class="alert alert-info text-center">El carrito está vacío</p>`
+        if (resumen) resumen.style.display='none';
+        return
     }
 
     //si hay productos que mostrar
-    let totalAmount=0;
+    let totalCarrito=0;
     let tableHtml=`
     <table class="table table-striped">
         <thead>
@@ -54,35 +55,40 @@ const displayCart=()=> {
         </thead>
         <tbody>`;
 
-    for (let id in cart){
-        const p=cart[id];
-        const subtotal= p.price+p.quantity;
-        totalAmount+=subtotal;
-        tableHtml+=`<tr><td>${p.name}</td><td>${p.price}</td><td>${p.quantity}</td><td>${p.subtotal}</td></tr>`;
+    for (let id in carro){
+        const p=carro[id];
+        const subtotal= p.price*p.quantity;
+        totalCarrito+=subtotal;
+        tableHtml+=`<tr><td>${p.name}</td><td>${p.price}</td><td>${p.quantity}</td><td>${subtotal.toFixed(2)}</td></tr>`;
     }
 
     tableHtml+='</tbody></table>';
     container.innerHTML=tableHtml;
-    if(summary)summary.style.display='block';
-    const totalText=document.getElementById('cart-total');
-    if (totalText) totalText.textContent=`Total: $${totalAmount}`
+    if(resumen)resumen.style.display='block';
+    const totalTexto=document.getElementById('cart-total');
+    if (totalTexto) totalTexto.textContent=`Total: $${totalCarrito.toFixed(2)}`
 }
 
 
 //vaciar carrito
 const vaciarCarrito=()=>{
-    localStorage.removeItem('shoppingCart');
-    cart={};
-    updateCartCounter();
-    displayCart();
+    localStorage.removeItem('carrito');
+    carro={};
+    actualizarContador();
+    mostrarCarro();
 }
 
 const btnVaciar=document.getElementById('btn-vaciar')
 if (btnVaciar){
     btnVaciar.addEventListener('click', (e)=>{
         e.preventDefault()
-        if (confirm("¿En verdad quieres vaciar tu carrito?"))
-        vaciarCarrito()
+        const nProductos=Object.keys(carro).length>0
+        if (nProductos){
+            if (confirm("¿En verdad quieres vaciar tu carrito?"))
+            vaciarCarrito()
+        } else {
+            window.alert('El carrito ya esta vacío.')
+        }
     })
 }
 
@@ -91,17 +97,30 @@ const btnFinalizar=document.getElementById('btn-finalizar-compra')
 if(btnFinalizar){
     btnFinalizar.addEventListener('click',()=>{
         const container=document.getElementById('detalles-carro')
+        const resumen=document.getElementById('resumen-carrito')
         if (container){
             container.innerHTML=`<div class="alert alert-info" role="alert"><strong>¡Buuu, no funcionó!, es solo una web de practica</strong></div>`
         }
-        vaciarCarrito()
+        if (resumen) resumen.style.display='none'
         const posicion=container.getBoundingClientRect().top+window.pageYOffset-20
         window.scrollTo({
             top: posicion,
             behavior: 'smooth'
         })
+        localStorage.removeItem('carrito')
+        carro={}
+        actualizarContador()
         setTimeout(()=>{
-            displayCart();
-        },2000)
+            mostrarCarro();
+        },2500)
     })
 }
+
+const inicializarCarrito=()=>{
+    actualizarContador()
+    if (document.getElementById('detalles-carro')){
+        mostrarCarro()
+    }
+}
+
+inicializarCarrito()
