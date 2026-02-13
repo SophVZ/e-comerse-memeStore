@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meme Store</title>
-    <link rel="icon" href="../interfaz_principal/assets/IMG/doge.jpeg">
+    <link rel="icon" href="/assets/IMG/doge.jpeg">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-    <link rel="stylesheet" href="../interfaz_principal/assets/CSS/styles.css">
+    <link rel="stylesheet" href="/assets/CSS/styles.css">
 </head>
 
 <body class="d-flex flex-column h-100">
@@ -14,13 +14,13 @@
 <!--barra de navegación y links para navegar por la página-->
     <nav class="navbar justify-content-center gap-3 navbar--verde">
         <div class="container-fluid">
-            <a class="navbar-brand " href="../interfaz_principal/index.html"> Meme Store </a>
+            <a class="navbar-brand " href="/index.html"> Meme Store </a>
             <p class="text-center fw-bold fs-4 m-auto">Carrito de compras</p>
             <button id="clear-cart-btn" class="btn btn-primary">
-                <span class="d-none d-md-inline">¡Vaciar carrito!</span>
+                <span class="d-none d-md-inline" id="btn-vaciar">¡Vaciar carrito!</span>
                 
                 <span id="cart-counter">0</span>
-                <img src="../interfaz_principal/assets/IMG/cart.svg" alt="carrito" width="30" height="24" class="d-inline-block align-text-top">
+                <img src="/assets/IMG/cart.svg" alt="carrito" width="30" height="24" class="d-inline-block align-text-top">
             </button>
         </div>
     </nav>
@@ -30,12 +30,12 @@
     <!-- carro-->
     <div class="container-fluid d-flex flex-wrap align-items-center justify-content-center">
         <div class="container my-5 p-3 border rounded shadow text-center">
-            <div id="cart-details-container">
+            <div id="detalles-carro">
                 <p> El carrito está vacío</p>
             </div>
             <div id="cart-summary" class="mt-4" style="display: none;">
                 <h4 id="cart-total">Total $0</h4>
-                <button id="finalize-purchase-btn" class="btn btn-success m-2">Finalizar compra</button>
+                <button id="btn-finalizar-compra" class="btn btn-success m-2">Finalizar compra</button>
             </div>
             <div>
                 <a href="#" id="backButton" class="btn btn-outline-success px-5">Volver</a>
@@ -43,7 +43,7 @@
         </div>
             <!--ancla-->
         <a href="#" id="scrollToTop" class="p-1 m-3 opacity-50 float-end boton-arriba">
-        <img src="../interfaz_principal/assets/IMG/arrow-up-circle.svg" alt="flecha_top" width="30" height="30" class="img-fluid">
+        <img src="/assets/IMG/arrow-up-circle.svg" alt="flecha_top" width="30" height="30" class="img-fluid">
         </a>
     </div>
 </main>
@@ -65,13 +65,13 @@
         <div class="d-block d-md-flex flex-wrap justify-content-between align-items-center border-bottom py-2 pt-md-1 mb-md-1">
             <!--logo-->
             <div class="d-flex align-items-center justify-content-center justify-content-md-start w-md-auto mb-0"> 
-                <img src="../interfaz_principal/assets/IMG/doge.jpeg" alt="doge" width="25" height="25" class="d-inline-block align-text-top me-2">
+                <img src="/assets/IMG/doge.jpeg" alt="doge" width="25" height="25" class="d-inline-block align-text-top me-2">
                 <span class="small text-body-secondary">&copy; 2025, Meme Store.</span> 
             </div> 
             <!--menu-->
             <ul class="nav justify-content-center  w-md-auto mb-1 mb-md-0"> 
                 <li class="nav-item">
-                    <a href="../interfaz_principal/index.html" class="nav-link px-2 text-body-secondary">Home</a>
+                    <a href="/index.html" class="nav-link px-2 text-body-secondary">Home</a>
                 </li> 
                 <li class="nav-item">
                     <a href="#!" class="nav-link px-2 text-body-secondary">Preguntas frecuentes</a></li> 
@@ -104,7 +104,7 @@
 <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js" integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous"></script>
-<script src="../interfaz_principal/assets/JS/main.js"></script>
+<script src="/assets/JS/carrito.js" type="module"></script>
 
 </body>
 </html>

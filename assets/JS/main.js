@@ -1,5 +1,5 @@
 import { btnNavegacion, renderProductos } from "./ui.js";
-import { agregarCarrito, updateCartCounter, vaciarCarrito, displayCart } from "./carrito.js";
+import { agregarCarrito, updateCartCounter } from "./carrito.js";
 import { solicitarProductos, ordenAZ, filtroCategoria } from "./models.js";
 
 //Navegación

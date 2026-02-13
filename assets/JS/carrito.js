@@ -1,14 +1,18 @@
+import { btnNavegacion } from "./ui.js";
+
+btnNavegacion()
+
 // agregar al carrito
 let cart = JSON.parse(localStorage.getItem('shoppingCart')) || {};
+
+const saveCart=()=> {
+    localStorage.setItem('shoppingCart', JSON.stringify(cart));
+}
 
 export const updateCartCounter=()=> {
     const totalItems=Object.values(cart).reduce((acc,prod)=>acc+prod.quantity,0);
     const counter = document.getElementById('cart-counter');
     if (counter) counter.textContent=totalItems;
-}
-
-const saveCart=()=> {
-    localStorage.setItem('shoppingCart', JSON.stringify(cart));
 }
 
 //agregar carrito
@@ -26,16 +30,9 @@ export const agregarCarrito=(productId, productName, productPrice)=>{
     updateCartCounter();
 }
 
-//vaciar carrito
-export const vaciarCarrito=()=>{
-    localStorage.removeItem('shoppingCart');
-    cart = {};
-    updateCartCounter();
-    if (document.getElementById('cart-details-container')) displayCart();
-}
 
     //visualizar carrito
-export const displayCart=()=> {
+const displayCart=()=> {
     const container = document.getElementById('cart-details-container');
     if (!container) return;
 
@@ -72,31 +69,39 @@ export const displayCart=()=> {
 }
 
 
-
-
-//solo muestra carrito si se esta en pagina carrito
-if ($('#cart-details-container').length) {
+//vaciar carrito
+const vaciarCarrito=()=>{
+    localStorage.removeItem('shoppingCart');
+    cart={};
+    updateCartCounter();
     displayCart();
 }
 
-//finalizar compra
-$('#finalize-purchase-btn').on('click', function() {
-    $('#cart-details-container').html(
-        '<div class="alert alert-info" role="alert">' +
-        '<strong>¡Buuu, no funcionó!</strong>' +
-        '</div>'
-    );
-    $('#cart-summary').hide();
+const btnVaciar=document.getElementById('btn-vaciar')
+if (btnVaciar){
+    btnVaciar.addEventListener('click', (e)=>{
+        e.preventDefault()
+        if (confirm("¿En verdad quieres vaciar tu carrito?"))
+        vaciarCarrito()
+    })
+}
 
-    //duracion alert
-    localStorage.removeItem('shoppingCart');
-    cart = {};
-    updateCartCounter();
-    setTimeout(function() {
-        displayCart();
-    }, 2000);
-
-    $('html, body').animate({
-        scrollTop: $('#cart-details-container').offset().top - 20
-    }, 800)
-});
+//Finalizar compra
+const btnFinalizar=document.getElementById('btn-finalizar-compra')
+if(btnFinalizar){
+    btnFinalizar.addEventListener('click',()=>{
+        const container=document.getElementById('detalles-carro')
+        if (container){
+            container.innerHTML=`<div class="alert alert-info" role="alert"><strong>¡Buuu, no funcionó!, es solo una web de practica</strong></div>`
+        }
+        vaciarCarrito()
+        const posicion=container.getBoundingClientRect().top+window.pageYOffset-20
+        window.scrollTo({
+            top: posicion,
+            behavior: 'smooth'
+        })
+        setTimeout(()=>{
+            displayCart();
+        },2000)
+    })
+}
