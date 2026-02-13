@@ -9,10 +9,15 @@ export const solicitarProductos= async()=>{
 }
 
 
-//Filtro 
-export const filtroCategoria=(lista, filtro)=>{
+//Ordenamiento
+export const ordenAZ=(lista, filtro)=>{
     //categorias
-    let filtrados=(filtro==='todos') ?[...lista] : lista.filter(p=>p.filtroCategoria===filtro);
+    let filtrados=(filtro==='todos') ?[...lista] : lista.filter(p=>p.ordenAZ===filtro);
     //ordenar a-z
     return filtrados.sort((a,b)=>a.nombre.localeCompare(b.nombre))
+}
+
+//Filtro
+export const filtroCategoria=(lista, filtro)=>{
+    return (filtro==='todos') ?[...lista] : lista.filter(p=>p.categoria===filtro)
 }

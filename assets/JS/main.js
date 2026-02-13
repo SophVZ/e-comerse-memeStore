@@ -1,6 +1,6 @@
 import { btnNavegacion, renderProductos } from "./ui.js";
 import { agregarCarrito, updateCartCounter, vaciarCarrito, displayCart } from "./carrito.js";
-import { solicitarProductos, filtroCategoria } from "./models.js";
+import { solicitarProductos, ordenAZ, filtroCategoria } from "./models.js";
 
 //Navegación
 btnNavegacion();
@@ -11,8 +11,22 @@ let productosOriginales=[]
 solicitarProductos().then(datos=>{
     productosOriginales=datos
 
-    const iniciales= filtroCategoria(productosOriginales, 'todos');
+    const iniciales= ordenAZ(productosOriginales, 'todos');
     renderProductos(iniciales, document.getElementById('contenedor-productos'))
+
+    const navBar=document.querySelector('.navbar-nav')
+    navBar.addEventListener('click', (e)=>{
+        const btnFiltro=e.target.closest('.nav-filtro-btn')
+        if (btnFiltro){
+            e.preventDefault()
+            const categoria=btnFiltro.dataset.filter
+            const filtrados=filtroCategoria(productosOriginales, categoria)
+            const ordenados =ordenAZ(filtrados, 'todos')
+            const contenedor=document.getElementById('contenedor-productos')
+            renderProductos(ordenados, contenedor)
+        }
+    })
+    
 })
 
 //Carrito
