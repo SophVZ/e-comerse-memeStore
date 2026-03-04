@@ -1,3 +1,5 @@
+import { agregarCarrito } from "./carrito.js";
+
 //Botones
 export const btnNavegacion=()=>{
     const btnSubir=document.getElementById('scrollToTop')
@@ -78,3 +80,18 @@ export const renderDetalle=(p)=>{
         btnCompra.dataset.productPrice=p.precio
     }
 }
+
+//Mostrar meme regalo
+export const renderMemeRegalo = (data)=>{
+    const memeImg=document.getElementById('meme-img');
+    const memeTitulo=document.getElementById('meme-titulo');
+
+    if (memeImg){
+        memeImg.src=data.url;
+        memeTitulo.innerText=data.title;
+
+        const memeModal=document.getElementById('meme-modal');
+        const bootstrapModal= new bootstrap.Modal(memeModal);
+        bootstrapModal.show();
+    }
+};
