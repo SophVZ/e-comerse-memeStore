@@ -49,6 +49,7 @@ const mostrarCarro=()=> {
 
     //si hay productos que mostrar
     let totalCarrito=0;
+    let cantidadCarrito=0;
     let tableHtml=`
 <table class="table table-striped align-middle">
     <thead>
@@ -66,7 +67,9 @@ const mostrarCarro=()=> {
         const p=carro[id];
         const subtotal= p.price*p.quantity;
         totalCarrito+=subtotal;
+        cantidadCarrito+=p.quantity;
         tableHtml+=`
+        
 <tr>
     <td>${p.name}</td>
     <td>${p.price}</td>
@@ -91,6 +94,8 @@ const mostrarCarro=()=> {
     if(resumen)resumen.style.display='block';
     const totalTexto=document.getElementById('cart-total');
     if (totalTexto) totalTexto.textContent=`Total: $${totalCarrito.toFixed(2)}`
+    const totalCAntidad=document.getElementById('cart-cantidad')
+    if (totalCAntidad)totalCAntidad.textContent=`Cantidad: $${cantidadCarrito} items`
 
     eBtnTabla()
 }

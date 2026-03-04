@@ -12,14 +12,14 @@
 <body class="d-flex flex-column min-vh-100">
 <header>
 <!--barra de navegación y links para navegar por la página-->
-    <nav class="navbar justify-content-center gap-3 navbar--verde sticky-top">
-        <div class="container-fluid">
-            <a class="navbar-brand " href="/index.html"> Meme Store </a>
-            <p class="text-center fw-bold fs-4 m-auto">Carrito de compras</p>
-            <button class="btn btn-primary" id="btn-vaciar">
-                <span class="d-none d-md-inline">¡Vaciar carrito!</span>
-                <span id="contador-carrito">&nbsp;</span>
-                <img src="/assets/IMG/cart.svg" alt="carrito" width="30" height="24" class="d-inline-block align-text-top">
+    <nav class="navbar justify-content-center navbar--verde sticky-top py-2">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <a class="navbar-brand m-0" href="/index.html"> Meme Store </a>
+            <p class="h5 flex-grow-1 fw-bold d-none d-sm-block text-center m-0">Carrito de compras</p>
+            <button class="btn btn-primary d-flex align-items-center gap-2" id="btn-vaciar">
+                <span>¡Vaciar carrito!</span>
+                <span id="contador-carrito"  class="d-none d-lg-inline">&nbsp;</span>
+                <img src="/assets/IMG/cart.svg" alt="carrito" width="30" height="24" class="d-inline-block align-text-top d-none d-lg-inline">
             </button>
         </div>
     </nav>
@@ -29,11 +29,12 @@
     <!-- carro-->
     <div class="container-fluid d-flex flex-wrap align-items-center justify-content-center">
         <div class="container my-5 p-3 border rounded shadow text-center">
-            <div id="detalles-carro">
+            <div id="detalles-carro" class="table-responsive">
                 <p> El carrito está vacío.</p>
             </div>
             <div id="resumen-carrito" class="mt-4" style="display: none;">
-                <h4 id="cart-total">Total $0</h4>
+                <h5 id="cart-cantidad" class="fw-normal">Cantidad: 0 items</h5>
+                <h4 id="cart-total">Total: $0</h4>
                 <button id="btn-finalizar-compra" class="btn btn-success m-2">Finalizar compra</button>
             </div>
             <div>
