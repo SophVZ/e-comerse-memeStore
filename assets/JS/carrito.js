@@ -43,23 +43,47 @@ const mostrarCarro=()=> {
     if (ids.length===0){
         container.innerHTML=`<p class="alert alert-info text-center">El carrito está vacío.</p>`
         if (resumen) resumen.style.display='none';
+        actualizarContador();
         return
     }
 
     //si hay productos que mostrar
     let totalCarrito=0;
     let tableHtml=`
-    <table class="table table-striped">
-        <thead>
-            <tr><th>Item</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th></tr>
-        </thead>
-        <tbody>`;
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>`;
 
     for (let id in carro){
         const p=carro[id];
         const subtotal= p.price*p.quantity;
         totalCarrito+=subtotal;
-        tableHtml+=`<tr><td>${p.name}</td><td>${p.price}</td><td>${p.quantity}</td><td>${subtotal.toFixed(2)}</td></tr>`;
+        tableHtml+=`
+<tr>
+    <td>${p.name}</td>
+    <td>${p.price}</td>
+    <td>
+        <div class="btn-group btn-group-sm">
+            <button class="btn btn-outline-dark btn-restar btn-cantidad" data-id="${id}">-</button>
+            <p class="mx-3 my-auto">${p.quantity}</p>
+            <button class="btn btn-outline-dark btn-sumar btn-cantidad" data-id="${id}">+</button>
+        </div> 
+    </td>
+    <td>${subtotal}</td>
+    <td>
+        <button class="btn btn-danger btn-sm btn-eliminar" data-id=${id}>
+            <i class="bi bi-trash">Eliminar</i>
+        </button>
+    </td>
+</tr>`;
     }
 
     tableHtml+='</tbody></table>';
@@ -67,8 +91,50 @@ const mostrarCarro=()=> {
     if(resumen)resumen.style.display='block';
     const totalTexto=document.getElementById('cart-total');
     if (totalTexto) totalTexto.textContent=`Total: $${totalCarrito.toFixed(2)}`
+
+    eBtnTabla()
 }
 
+//botones tabla
+const eBtnTabla=()=>{
+    //Btn sumar
+    const btnSumar=document.querySelectorAll('.btn-sumar')
+    btnSumar.forEach(btn=>{
+        btn.addEventListener('click', (e)=>{
+            const id =e.target.dataset.id;
+            carro[id].quantity++;
+            guardarCarro();
+            actualizarContador();
+            mostrarCarro();
+        })
+    })
+    //Btn restar
+    const btnRestar=document.querySelectorAll('.btn-restar');
+    btnRestar.forEach(btn=>{
+        btn.addEventListener('click', (e)=>{
+            const id =e.target.dataset.id;
+            if(carro[id].quantity>1){
+                carro[id].quantity--
+            }else{
+                delete carro[id]
+            }
+            guardarCarro();
+            actualizarContador();
+            mostrarCarro();
+        })
+    })
+    //Btn eliminar
+    const btnEliminar=document.querySelectorAll('btn-eliminar');
+    btnEliminar.forEach(btn=>{
+        btn.addEventListener('click', (e)=>{
+            const id=e.currentTarget.dataset.id
+            delete carro[id]
+            guardarCarro();
+            actualizarContador();
+            mostrarCarro();
+        })
+    })
+}
 
 //vaciar carrito
 const vaciarCarrito=()=>{

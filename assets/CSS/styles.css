@@ -58,8 +58,9 @@ body{
     gap: 5px;
 }
 
-#contador-carrito{
-
+.btn-cantidad{
+    width: 26px;
+    padding: 0;
 }
 
 /*se agrego un media query para la imagen*/
