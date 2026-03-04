@@ -58,8 +58,12 @@ export const renderProductos= (productos, contenedor)=>{
 export const renderDetalle=(p)=>{
     if(!p) return console.log('Producto no encontrado');
 
-    const navNombre=document.getElementById('nombre-producto')
-    if (navNombre) navNombre.textContent=p.nombre;
+    const navNombre=document.querySelectorAll('.nombre-producto')
+    if (navNombre) {
+        navNombre.forEach(el=>{
+            el.textContent=p.nombre;
+        })
+    }
 
     const img= document.getElementById('detalle-imagen')
     if (img){

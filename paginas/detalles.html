@@ -15,7 +15,7 @@
     <nav class="navbar navbar--verde sticky-top">
         <div class="container-fluid">
             <a class="navbar-brand " href="../index.html"> Meme Store </a>
-            <p class="text-center fw-bold fs-4 m-auto" id="nombre-producto"></p>
+            <p class="text-center fw-bold fs-4 m-auto d-none d-md-block nombre-producto"></p>
             <a class="btn btn-success ms-2 ancho-btn" href="../paginas/carrito.html" role="button">
                     <img src="../assets/IMG/cart.svg" alt="carrito" width="30" height="24" class="d-inline-block align-text-top">
                     Carrito <span id="contador-carrito">&nbsp;</span>
@@ -26,17 +26,18 @@
 
 <main class="flex-grow-1 border-bottom mx-1">
     <div class="container py-md-5 producto" id="contenedor-producto">
-        <div class="row p-3 border rounded shadow mx-1 py-md-3">
-            <div class="col-md-6 h-100 align-self-center">
-                <img src="" alt="" class="producto__imagen mb-3 mb-md-0 w-100 d-block mx-auto py-2" id="detalle-imagen">
+        <h2 class="text-center fw-bold fs-3 my-3 d-block d-md-none nombre-producto"></h2>
+        <div class="row p-3 border rounded shadow mx-1 py-md-3 justify-content-center">
+            <div class="col-12 col-md-6 align-self-center mb-3 mb-md-0">
+                <img src="" alt="" class="producto__imagen w-100 d-block mx-auto py-2" id="detalle-imagen">
             </div>
-            <div class="col-md-6 h-100">
-                <div class="p-2 d-flex flex-column h-100">
+            <div class="col-12 col-md-6">
+                <div class="p-0 p-2 d-flex flex-column">
                     <div class="flex-grow-1">
                         <p class="h5 mb-2 fw-bold">Descripción:</p>
                         <p class="u-texto-justificado" id="detalle-descripcion"></p>
                     </div>
-                    <div>
+                    <div class="mt-3">
                         <p class="h4 text-mutted mb-2" id="precio"></p>
                         <button class="btn btn-success w-100 mb-1"id="btn-comprar">Comprar</button>
                         <a href="/index.html"  class="btn btn-outline-success w-100">Volver</a>
