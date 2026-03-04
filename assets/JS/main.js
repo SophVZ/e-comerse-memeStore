@@ -1,9 +1,28 @@
 import { agregarCarrito, actualizarContador } from "./carrito.js";
-import { btnNavegacion, renderProductos } from "./ui.js";
-import { solicitarProductos, ordenAZ, filtroCategoria } from "./models.js";
+import { btnNavegacion, renderProductos, renderMemeRegalo } from "./ui.js";
+import { solicitarProductos, ordenAZ, filtroCategoria, fetchMemeRegalo } from "./models.js";
 
 actualizarContador();
 btnNavegacion();
+
+//Meme regalo
+const inicializarRegalo=async()=>{
+    if (localStorage.getItem('vistoMeme')) return;
+    const data = await fetchMemeRegalo()
+    if (data){
+        renderMemeRegalo(data);
+        const btnRegalo=document.getElementById('btn-regalo');
+        btnRegalo.addEventListener('click', ()=>{
+            agregarCarrito(data.url,`REGALO: ${data.title}`, 0);
+            const memeModal=document.getElementById('meme-modal');
+            const modalInstance=bootstrap.Modal.getInstance(memeModal);
+            modalInstance.hide();
+
+            localStorage.setItem('vistoMeme', 'true')
+        })
+    }
+}
+document.addEventListener("DOMContentLoaded", inicializarRegalo)
 
 //Productos 
 let productosOriginales=[]

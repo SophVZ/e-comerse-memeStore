@@ -24,7 +24,7 @@ export const filtroCategoria=(lista, filtro)=>{
 //Api meme regalo
 export const fetchMemeRegalo = async()=>{
     try {
-        const response = await fetch('https//meme-api.com')
+        const response = await fetch('https://meme-api.com/gimme')
         if (!response.ok) throw new Error("Error en la API");
         return await response.json()
     } catch (error){
